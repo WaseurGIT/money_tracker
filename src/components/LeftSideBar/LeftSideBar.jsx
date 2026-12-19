@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { MdOutlineDashboard } from "react-icons/md";
-import { FaExchangeAlt } from "react-icons/fa";
+import { FaExchangeAlt, FaUserCircle } from "react-icons/fa";
 import { IoStatsChartSharp } from "react-icons/io5";
 import { IoWallet } from "react-icons/io5";
 
@@ -24,6 +24,12 @@ const LeftSideBar = () => {
       path: "/reports",
       icons: <IoStatsChartSharp />,
     },
+    {
+      id: 4,
+      name: "Profile",
+      path: "/profile",
+      icons: <FaUserCircle />,
+    },
   ];
 
   return (
@@ -31,9 +37,7 @@ const LeftSideBar = () => {
       <div className="w-64 h-screen border-r border-gray-300 py-4 bg-white">
         <div className="flex items-center justify-center gap-2 text-purple-800">
           <IoWallet className="text-2xl" />
-          <h1 className="text-xl font-bold text-center ">
-            MoneyTracker
-          </h1>
+          <h1 className="text-xl font-bold text-center ">MoneyTracker</h1>
         </div>
         <div className="mt-16">
           {sideBarItems.map((item) => (
