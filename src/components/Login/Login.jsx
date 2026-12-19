@@ -1,0 +1,113 @@
+
+import { IoWalletOutline } from "react-icons/io5";
+import { Link } from "react-router-dom";
+
+const Login = () => {
+  return (
+    <main className="grid min-h-screen place-items-center bg-[#f5f7f5] p-3 text-[#17241d] sm:p-5">
+      <div className="grid w-full max-w-[1120px] overflow-hidden rounded-[22px] border border-[#e8ede9] bg-white shadow-[0_28px_80px_rgba(28,50,37,0.1)] md:grid-cols-[1fr_0.92fr] md:rounded-[28px]">
+        <aside className="relative isolate flex flex-col overflow-hidden bg-[#14251d] px-6 py-6 text-[#f4f8f5] sm:px-9 sm:py-8 lg:px-11 lg:py-9">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 top-[24%] -z-10 h-[310px] w-[310px] rounded-full border border-white/[0.08] shadow-[0_0_0_50px_rgba(255,255,255,0.02)]"
+          />
+          <Link
+            className="relative z-10 inline-flex w-fit items-center gap-3 text-[15px] font-bold tracking-tight text-[#f7fbf8] no-underline sm:text-[17px]"
+            to="/"
+          >
+            <span className="grid h-[38px] w-[38px] place-items-center rounded-xl border border-white/20 bg-white/10 text-[21px] text-[#a7e4b7]">
+              <IoWalletOutline aria-hidden="true" />
+            </span>
+            MoneyTracker
+          </Link>
+
+          <div className="relative z-10 mt-9 max-w-[390px] sm:mt-12 lg:mt-14">
+            <h1 className="mb-2 mt-3 max-w-[360px] text-[30px] font-semibold leading-[1.08] tracking-[-0.055em] text-[#f7fbf8] sm:mb-3 sm:mt-[18px] sm:text-[40px] lg:text-[48px]">
+              Make every taka count.
+            </h1>
+            <p className="max-w-[350px] text-[13px] leading-7 text-[#b6c8bc] sm:text-[15px]">
+              Keep your income, spending, and savings together in one calm,
+              simple space.
+            </p>
+          </div>
+        </aside>
+
+        <section className="grid min-w-0 place-items-center px-6 py-7 sm:px-9 sm:py-8 lg:px-10 lg:py-10">
+          <div className="w-full max-w-[390px]">
+            <header className="mb-5 sm:mb-6">
+              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#378552]">
+                YOUR ACCOUNT
+              </p>
+              <h2 className="text-[27px] font-semibold leading-tight tracking-[-0.045em] text-[#1b2b21] sm:text-[31px]">
+                Welcome back
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#758078]">
+                Sign in to pick up where you left off.
+              </p>
+            </header>
+
+            <div className="grid gap-4">
+              <label className="grid gap-2 text-xs font-semibold text-[#35433a]">
+                Email address
+                <input
+                  autoComplete="email"
+                  className="h-11 w-full rounded-[10px] border border-[#dfe6e0] bg-white px-3.5 text-[13px] font-normal text-[#1b2b21] outline-none transition placeholder:text-[#a2ada5] hover:border-[#bdcbbf] focus:border-[#4a9a64] focus:ring-4 focus:ring-green-700/10 sm:h-[46px]"
+                  name="email"
+                  placeholder="you@example.com"
+                  type="email"
+                />
+              </label>
+
+              <label className="grid gap-2 text-xs font-semibold text-[#35433a]">
+                Password
+                <input
+                  autoComplete="current-password"
+                  className="h-11 w-full rounded-[10px] border border-[#dfe6e0] bg-white px-3.5 text-[13px] font-normal text-[#1b2b21] outline-none transition placeholder:text-[#a2ada5] hover:border-[#bdcbbf] focus:border-[#4a9a64] focus:ring-4 focus:ring-green-700/10 sm:h-[46px]"
+                  name="password"
+                  placeholder="Enter your password"
+                  type="password"
+                />
+              </label>
+
+              <div className="-mt-px flex items-center justify-between gap-3">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#68746c]">
+                  <input
+                    className="h-[15px] w-[15px] accent-[#398452]"
+                    name="remember"
+                    type="checkbox"
+                  />
+                  <span>Remember me</span>
+                </label>
+                <button
+                  className="cursor-pointer border-0 bg-transparent p-0 text-xs font-semibold text-[#378552] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4a9a64]"
+                  type="button"
+                >
+                  Forgot password?
+                </button>
+              </div>
+
+              <button
+                className="mt-1 flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border-0 bg-[#287446] px-4 text-[13px] font-semibold text-white shadow-[0_6px_14px_rgba(40,116,70,0.17)] transition hover:-translate-y-px hover:bg-[#20643b] hover:shadow-[0_9px_18px_rgba(40,116,70,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4a9a64]"
+                type="button"
+              >
+                Sign in <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <p className="mt-5 text-center text-xs text-[#758078]">
+              New to MoneyTracker?{" "}
+              <Link
+                className="ml-0.5 font-semibold text-[#287446] no-underline hover:underline"
+                to="/register"
+              >
+                Create an account
+              </Link>
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+};
+
+export default Login;
