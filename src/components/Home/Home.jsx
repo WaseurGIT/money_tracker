@@ -7,8 +7,12 @@ import TotalLending from "../Cards/TotalLending";
 import LeftSideBar from "../LeftSideBar/LeftSideBar";
 import Navbar from "../Navbar/Navbar";
 import { FiPlus } from "react-icons/fi";
+import { useAuth } from "../../useAuth";
+
 
 const Home = () => {
+
+  const { user, setUser } = useAuth();
   return (
     <div className="flex h-screen w-full items-start">
       <LeftSideBar />
@@ -30,7 +34,7 @@ const Home = () => {
         <div className="flex items-center justify-between px-6 pt-2">
           <div>
             <p className="text-xl font-semibold">
-              Welcome back, Tasmia Rahman
+              Welcome back, {user ? user.name || user.username || user.email : "Guest"}!
             </p>
             <p className="text-gray-600 text-xs">
               Here's your financial overview for the current month.
