@@ -1,10 +1,11 @@
-
 import { FiEdit2, FiMail, FiUser } from "react-icons/fi";
 import { IoWalletOutline } from "react-icons/io5";
 import LeftSideBar from "../LeftSideBar/LeftSideBar";
 import Navbar from "../Navbar/Navbar";
+import { useAuth } from "../../useAuth";
 
 const Profile = () => {
+  const { user } = useAuth();
   return (
     <div className="flex min-h-screen w-full bg-slate-50">
       <LeftSideBar />
@@ -35,7 +36,7 @@ const Profile = () => {
                   </div>
                   <div>
                     <h2 className="text-lg font-semibold text-slate-900">
-                      Tasmia Rahman
+                      {user.name || user.username || user.email || "Account"}
                     </h2>
                     <p className="mt-1 text-sm text-slate-500">
                       Personal account
@@ -66,7 +67,7 @@ const Profile = () => {
                         Full name
                       </dt>
                       <dd className="mt-1 text-sm font-medium text-slate-800">
-                        Tasmia Rahman
+                        {user.name || user.username || user.email || "Account"}
                       </dd>
                     </div>
                   </div>
@@ -80,7 +81,7 @@ const Profile = () => {
                         Email address
                       </dt>
                       <dd className="mt-1 text-sm font-medium text-slate-800">
-                        Not provided
+                        {user.email || "Account"}
                       </dd>
                     </div>
                   </div>

@@ -1,37 +1,75 @@
 import { FiArrowLeft } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { useState } from "react";
 
 const AddTransaction = () => {
-    const navigate = useNavigate();
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     const formData = new FormData(e.currentTarget);
 
     const transactionData = {
-      transactionType: formData.get("transactionType"),
-      title: formData.get("title"),
+      transaction_type: formData.get("transactionType"),
+      transaction_title: formData.get("title"),
       amount: Number(formData.get("amount")),
       date: formData.get("date"),
       category: formData.get("category"),
       description: formData.get("description"),
     };
 
-    console.log("Transaction Data:", transactionData);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("http://localhost:8000/transactions", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(transactionData),
+      });
 
-    Swal.fire({
-      title: "Transaction added successfully!",
-      text: "Your transaction details have been recorded.",
-      icon: "success",
-      toast: true,
-      position: "top-end",
-      draggable: true,
-      showConfirmButton: false,
-      timer: 3000,
-      timerProgressBar: true,
-    });
-    navigate("/");
+      if (!response.ok) {
+        let errorMessage = `Unable to add transaction (HTTP ${response.status}).`;
+        try {
+          const errorData = await response.json();
+          if (typeof errorData.detail === "string") {
+            errorMessage = errorData.detail;
+          } else if (errorData.detail) {
+            errorMessage = JSON.stringify(errorData.detail);
+          }
+        } catch (error) {
+          console.error("Unable to read transaction error response:", error);
+        }
+        throw new Error(errorMessage);
+      }
+
+      await Swal.fire({
+        title: "Transaction added successfully!",
+        text: "Your transaction details have been recorded.",
+        icon: "success",
+        toast: true,
+        position: "top-end",
+        draggable: true,
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+      navigate("/");
+    } catch (error) {
+      console.error("Failed to add transaction:", error);
+      await Swal.fire({
+        title: "Unable to add transaction",
+        text: error.message || "Please try again.",
+        icon: "error",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -72,7 +110,7 @@ const AddTransaction = () => {
                   >
                     <option value="Income">Income</option>
                     <option value="Expense">Expense</option>
-                    <option value="Lending">Lending</option>
+                    <option value="Lending">Lend</option>
                     <option value="Borrow">Borrow</option>
                   </select>
                 </label>
@@ -85,6 +123,7 @@ const AddTransaction = () => {
                   name="title"
                   placeholder="e.g., Weekly grocery shopping"
                   type="text"
+                  required
                 />
               </label>
 
@@ -100,7 +139,10 @@ const AddTransaction = () => {
                   <input
                     className="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-sm font-normal text-slate-800 outline-none placeholder:text-slate-400"
                     name="amount"
+                    min="0.01"
                     placeholder="0"
+                    required
+                    step="0.01"
                     type="number"
                   />
                 </span>
@@ -111,6 +153,7 @@ const AddTransaction = () => {
                 <input
                   className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                   name="date"
+                  required
                   type="date"
                 />
               </label>
@@ -156,9 +199,10 @@ const AddTransaction = () => {
               </button>
               <button
                 className="h-11 rounded-lg border border-indigo-600 bg-indigo-600 px-5 text-sm font-medium text-white shadow-sm transition hover:border-indigo-700 hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                disabled={isSubmitting}
                 type="submit"
               >
-                Save Transaction
+                {isSubmitting ? "Saving..." : "Save Transaction"}
               </button>
             </div>
           </form>

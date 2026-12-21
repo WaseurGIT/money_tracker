@@ -8,11 +8,60 @@ import LeftSideBar from "../LeftSideBar/LeftSideBar";
 import Navbar from "../Navbar/Navbar";
 import { FiPlus } from "react-icons/fi";
 import { useAuth } from "../../useAuth";
-
+import { useEffect, useState } from "react";
+import AllTransactions from "../AllTransactions/AllTransactions";
 
 const Home = () => {
+  const { user } = useAuth();
+  const [summary, setSummary] = useState(null);
+  const [summaryLoading, setSummaryLoading] = useState(true);
+  const [summaryError, setSummaryError] = useState("");
 
-  const { user, setUser } = useAuth();
+  useEffect(() => {
+    let active = true;
+
+    const loadSummary = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8000/transactions/summary",
+          {
+            credentials: "include",
+          },
+        );
+
+        if (!response.ok) {
+          if (response.status === 401) {
+            throw new Error("Please log in to view your transaction summary.");
+          }
+          throw new Error("Unable to load transaction summary.");
+        }
+
+        const data = await response.json();
+        if (active) {
+          setSummary(data);
+          setSummaryError("");
+        }
+      } catch (error) {
+        console.error("Failed to load transaction summary:", error);
+        if (active) {
+          setSummary(null);
+          setSummaryError(
+            error.message || "Unable to load transaction summary.",
+          );
+        }
+      } finally {
+        if (active) {
+          setSummaryLoading(false);
+        }
+      }
+    };
+
+    loadSummary();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="flex h-screen w-full items-start">
       <LeftSideBar />
@@ -20,21 +69,11 @@ const Home = () => {
       <div className="flex flex-1 flex-col min-w-0 self-start">
         <Navbar />
 
-        {/* card section */}
-        <div className="w-full">
-          <div className="w-full flex gap-4 px-6 pt-2">
-            <CurrentBalanceCard />
-            <TotalIncome />
-            <TotalExpense />
-            <TotalLending />
-            <TotalBorrow />
-          </div>
-        </div>
-
         <div className="flex items-center justify-between px-6 pt-2">
           <div>
             <p className="text-xl font-semibold">
-              Welcome back, {user ? user.name || user.username || user.email : "Guest"}!
+              Welcome back,{" "}
+              {user ? user.name || user.username || user.email : "Guest"}!
             </p>
             <p className="text-gray-600 text-xs">
               Here's your financial overview for the current month.
@@ -49,6 +88,43 @@ const Home = () => {
               <p>Add Transaction</p>
             </Link>
           </div>
+        </div>
+
+        {/* card section */}
+        <div className="w-full">
+          <div className="w-full flex gap-4 px-6 pt-2">
+            <CurrentBalanceCard
+              amount={summary?.current_balance}
+              loading={summaryLoading}
+            />
+            <TotalIncome
+              amount={summary?.total_income}
+              loading={summaryLoading}
+            />
+            <TotalExpense
+              amount={summary?.total_expense}
+              loading={summaryLoading}
+            />
+            <TotalLending
+              amount={summary?.total_lending}
+              loading={summaryLoading}
+            />
+            <TotalBorrow
+              amount={summary?.total_borrow}
+              loading={summaryLoading}
+            />
+          </div>
+          {summaryError && (
+            <p className="px-6 pt-2 text-sm text-red-700" role="alert">
+              {summaryError}
+            </p>
+          )}
+        </div>
+
+        
+        <div className="w-full px-6 pt-2">
+          <p className="text-lg font-semibold py-1">All Transactions</p>
+          <AllTransactions />
         </div>
       </div>
     </div>

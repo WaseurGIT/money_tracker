@@ -1,6 +1,8 @@
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { TbCurrencyTaka } from "react-icons/tb";
-const TotalIncome = () => {
+import formatCurrency from "./formatCurrency";
+
+const TotalIncome = ({ amount, loading }) => {
   return (
     <div className="flex-1 min-w-0">
       <div className="bg-white p-4 rounded-lg shadow-md">
@@ -10,7 +12,7 @@ const TotalIncome = () => {
         </div>
         <div className="flex items-center gap-2 mt-4 text-2xl">
           <TbCurrencyTaka />
-          <p className="font-bold">148,500</p>
+          <p className="font-bold">{loading ? "..." : formatCurrency(amount)}</p>
         </div>
       </div>
     </div>

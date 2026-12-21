@@ -6,6 +6,7 @@ import Home from "./components/Home/Home";
 import Register from "./components/Register/Register";
 import Login from "./components/Login/Login";
 import AddTransaction from "./components/AddTransaction/AddTransaction";
+import AllTransactions from "./components/AllTransactions/AllTransactions";
 import Profile from "./components/Profile/Profile";
 import { AuthProvider } from "./AuthContext";
 
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
   {
     path: "/addTransaction",
     element: <AddTransaction/>
+  },
+  {
+    path: "/transactions",
+    element: <AllTransactions/>
   },
   {
     path: "/profile",
