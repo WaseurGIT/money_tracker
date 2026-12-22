@@ -113,7 +113,7 @@ const UpdateTransaction = () => {
         showConfirmButton: false,
         timer: 2500,
       });
-      navigate("/transactions");
+      navigate("/");
     } catch (updateError) {
       console.error("Failed to update transaction:", updateError);
       await Swal.fire({
@@ -135,7 +135,7 @@ const UpdateTransaction = () => {
       <main className="min-h-screen bg-slate-50 p-6 text-slate-900">
         <Link
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
-          to="/transactions"
+          to="/"
         >
           <FiArrowLeft aria-hidden="true" />
           Back to Transactions
@@ -166,7 +166,7 @@ const UpdateTransaction = () => {
     <main className="min-h-screen w-full bg-slate-50 px-5 py-8 text-slate-900 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
       <div className="mx-auto w-full">
         <Link
-          to="/transactions"
+          to="/"
           className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
         >
           <FiArrowLeft aria-hidden="true" className="text-sm" />
@@ -188,29 +188,32 @@ const UpdateTransaction = () => {
         >
           <form onSubmit={handleSubmit} className="grid gap-6">
             <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-8 xl:gap-y-6">
-              <label className="grid gap-2 text-sm font-medium text-slate-700 md:col-span-2 xl:col-span-3">
-                Transaction Type
-                <select
-                  className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-slate-800 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
-                  name="transactionType"
-                  defaultValue={selectedType}
-                >
-                  {!transactionTypes.includes(selectedType) && (
-                    <option value={selectedType}>{selectedType}</option>
-                  )}
-                  {transactionTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <fieldset className="md:col-span-2 xl:col-span-3">
+                <label className="grid gap-2 text-sm font-medium text-slate-700">
+                  Transaction Type
+                  <select
+                    className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-slate-800 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                    name="transactionType"
+                    defaultValue={selectedType}
+                  >
+                    {!transactionTypes.includes(selectedType) && (
+                      <option value={selectedType}>{selectedType}</option>
+                    )}
+                    {transactionTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type === "Lending" ? "Lend" : type}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </fieldset>
 
               <label className="grid gap-2 text-sm font-medium text-slate-700 md:col-span-2 xl:col-span-3">
                 Transaction title
                 <input
                   className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                   name="title"
+                  placeholder="e.g., Weekly grocery shopping"
                   type="text"
                   defaultValue={transaction.transaction_title || ""}
                   required
@@ -227,6 +230,7 @@ const UpdateTransaction = () => {
                     className="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-sm font-normal text-slate-800 outline-none placeholder:text-slate-400"
                     name="amount"
                     min="0.01"
+                    placeholder="0"
                     step="0.01"
                     type="number"
                     defaultValue={transaction.amount ?? ""}
@@ -270,6 +274,7 @@ const UpdateTransaction = () => {
                 <textarea
                   className="min-h-28 w-full resize-y rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                   name="description"
+                  placeholder="Add any helpful notes or receipt details..."
                   rows="3"
                   defaultValue={transaction.description || ""}
                 />
@@ -279,7 +284,7 @@ const UpdateTransaction = () => {
             <div className="mt-7 flex justify-end gap-3 border-t border-slate-100 pt-5">
               <button
                 className="h-11 rounded-lg border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-                onClick={() => navigate("/transactions")}
+                onClick={() => navigate("/")}
                 type="button"
               >
                 Cancel

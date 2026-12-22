@@ -12,20 +12,20 @@ const LeftSideBar = () => {
       path: "/",
       icons: <MdOutlineDashboard />,
     },
+    // {
+    //   id: 2,
+    //   name: "Transactions",
+    //   path: "/transactions",
+    //   icons: <FaExchangeAlt />,
+    // },
     {
       id: 2,
-      name: "Transactions",
-      path: "/transactions",
-      icons: <FaExchangeAlt />,
-    },
-    {
-      id: 3,
       name: "Reports",
       path: "/reports",
       icons: <IoStatsChartSharp />,
     },
     {
-      id: 4,
+      id: 3,
       name: "Profile",
       path: "/profile",
       icons: <FaUserCircle />,

@@ -61,7 +61,7 @@ const formatAmount = (value) => {
   }).format(Math.abs(amount));
 };
 
-const AllTransactions = () => {
+const AllTransactions = ({ onTransactionChange }) => {
   const navigate = useNavigate();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -100,9 +100,11 @@ const AllTransactions = () => {
       setTransactions((currentTransactions) =>
         currentTransactions.filter(
           (transaction) =>
-            (transaction.id ?? transaction.transaction_id) !== transactionId,
+            String(transaction.id ?? transaction.transaction_id) !==
+            String(transactionId),
         ),
       );
+      await onTransactionChange();
       await Swal.fire({
         title: "Transaction deleted",
         icon: "success",
@@ -207,7 +209,6 @@ const AllTransactions = () => {
                   key={transactionId ?? `${transaction.date}-${index}`}
                 >
                   <td className="max-w-xs px-4 py-4 font-medium text-slate-800">
-
                     <span className="block truncate">
                       {transaction.transaction_title || "Untitled transaction"}
                     </span>

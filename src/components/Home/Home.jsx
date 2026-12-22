@@ -17,50 +17,35 @@ const Home = () => {
   const [summaryLoading, setSummaryLoading] = useState(true);
   const [summaryError, setSummaryError] = useState("");
 
-  useEffect(() => {
-    let active = true;
+  const loadSummary = async () => {
+  try {
+    setSummaryLoading(true);
 
-    const loadSummary = async () => {
-      try {
-        const response = await fetch(
-          "http://localhost:8000/transactions/summary",
-          {
-            credentials: "include",
-          },
-        );
+    const response = await fetch(
+      "http://localhost:8000/transactions/summary",
+      {
+        credentials: "include",
+      },
+    );
 
-        if (!response.ok) {
-          if (response.status === 401) {
-            throw new Error("Please log in to view your transaction summary.");
-          }
-          throw new Error("Unable to load transaction summary.");
-        }
+    if (!response.ok) {
+      throw new Error("Unable to load transaction summary.");
+    }
 
-        const data = await response.json();
-        if (active) {
-          setSummary(data);
-          setSummaryError("");
-        }
-      } catch (error) {
-        console.error("Failed to load transaction summary:", error);
-        if (active) {
-          setSummary(null);
-          setSummaryError(
-            error.message || "Unable to load transaction summary.",
-          );
-        }
-      } finally {
-        if (active) {
-          setSummaryLoading(false);
-        }
-      }
-    };
+    const data = await response.json();
+    setSummary(data);
+    setSummaryError("");
+  } catch (error) {
+    console.error("Failed to load transaction summary:", error);
+    setSummaryError(error.message || "Unable to load transaction summary.");
+  } finally {
+    setSummaryLoading(false);
+  }
+};
 
-    loadSummary();
-    return () => {
-      active = false;
-    };
-  }, []);
+useEffect(() => {
+  loadSummary();
+}, []);
 
   return (
     <div className="flex h-screen w-full items-start">
@@ -124,7 +109,7 @@ const Home = () => {
         
         <div className="w-full px-6 pt-2">
           <p className="text-lg font-semibold py-1">All Transactions</p>
-          <AllTransactions />
+          <AllTransactions onTransactionChange={loadSummary} />
         </div>
       </div>
     </div>
