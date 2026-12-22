@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const transactionStyles = {
   income: {
@@ -60,9 +62,64 @@ const formatAmount = (value) => {
 };
 
 const AllTransactions = () => {
+  const navigate = useNavigate();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const handleDelete = async (transactionId) => {
+    const confirmation = await Swal.fire({
+      title: "Delete this transaction?",
+      text: "This action cannot be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Delete",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#dc2626",
+    });
+
+    if (!confirmation.isConfirmed) return;
+
+    try {
+      const response = await fetch(
+        `http://localhost:8000/transactions/${encodeURIComponent(transactionId)}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          response.status === 401
+            ? "Please log in to delete this transaction."
+            : `Unable to delete transaction (HTTP ${response.status}).`,
+        );
+      }
+
+      setTransactions((currentTransactions) =>
+        currentTransactions.filter(
+          (transaction) =>
+            (transaction.id ?? transaction.transaction_id) !== transactionId,
+        ),
+      );
+      await Swal.fire({
+        title: "Transaction deleted",
+        icon: "success",
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 2500,
+      });
+    } catch (deleteError) {
+      console.error("Failed to delete transaction:", deleteError);
+      await Swal.fire({
+        title: "Unable to delete transaction",
+        text: deleteError.message || "Please try again.",
+        icon: "error",
+      });
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -142,7 +199,7 @@ const AllTransactions = () => {
               const style = getTransactionStyle(type);
               const transactionId =
                 transaction.id ?? transaction.transaction_id;
-              const amount = Number(transaction.amount);
+              // const amount = Number(transaction.amount);
 
               return (
                 <tr
@@ -179,16 +236,29 @@ const AllTransactions = () => {
                     {formatAmount(transaction.amount)}
                   </td>
                   <td className="px-4 py-4">
-                    <div
-                      aria-hidden="true"
-                      className="flex items-center justify-center gap-3 text-slate-500"
-                    >
-                      <span>
-                        <FiEdit2 />
-                      </span>
-                      <span>
+                    <div className="flex items-center justify-center gap-2 text-slate-500">
+                      <button
+                        aria-label={`Edit ${transaction.transaction_title || "transaction"}`}
+                        className="rounded-md p-2 transition hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                        disabled={!transactionId}
+                        onClick={() =>
+                          navigate(
+                            `/transactions/${encodeURIComponent(transactionId)}/edit`,
+                          )
+                        }
+                        type="button"
+                      >
+                        <FiEdit2 aria-hidden="true" />
+                      </button>
+                      <button
+                        aria-label={`Delete ${transaction.transaction_title || "transaction"}`}
+                        className="rounded-md p-2 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                        disabled={!transactionId}
+                        onClick={() => handleDelete(transactionId)}
+                        type="button"
+                      >
                         <FiTrash2 aria-hidden="true" />
-                      </span>
+                      </button>
                     </div>
                   </td>
                 </tr>
