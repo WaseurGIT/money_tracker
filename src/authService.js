@@ -1,5 +1,7 @@
+import { API_URL } from "./services/api";
+
 export const getCurrentUser = async () => {
-  const response = await fetch('http://localhost:8000/auth/me', {
+  const response = await fetch(`${API_URL}/auth/me`, {
     method: "GET",
     credentials: "include",
   });
@@ -17,7 +19,7 @@ export const getCurrentUser = async () => {
 
 
 export const registerUser = async (userData) => {
-  const response = await fetch('http://localhost:8000/auth/register', {
+  const response = await fetch(`${API_URL}/auth/register`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -35,7 +37,7 @@ export const registerUser = async (userData) => {
 };
 
 export const loginUser = async (userData) => {
-  const response = await fetch('http://localhost:8000/auth/login', {
+  const response = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
     credentials: "include",
     headers: {
@@ -54,7 +56,7 @@ export const loginUser = async (userData) => {
 };
 
 export const logoutUser = async () => {
-  const response = await fetch("http://localhost:8000/auth/logout", {
+  const response = await fetch(`${API_URL}/auth/logout`, {
     method: "POST",
     credentials: "include",
   });

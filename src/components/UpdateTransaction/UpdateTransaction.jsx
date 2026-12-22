@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Swal from "sweetalert2";
+import { API_URL } from "../../services/api";
 
 const categories = [
   "Food",
@@ -49,7 +50,7 @@ const UpdateTransaction = () => {
     const loadTransaction = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8000/transactions/${encodeURIComponent(id)}`,
+          `${API_URL}/transactions/${encodeURIComponent(id)}`,
           { credentials: "include" },
         );
 
@@ -92,7 +93,7 @@ const UpdateTransaction = () => {
     setIsSubmitting(true);
     try {
       const response = await fetch(
-        `http://localhost:8000/transactions/${encodeURIComponent(id)}`,
+        `${API_URL}/transactions/${encodeURIComponent(id)}`,
         {
           method: "PUT",
           credentials: "include",

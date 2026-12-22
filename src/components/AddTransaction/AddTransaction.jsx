@@ -2,6 +2,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import { useState } from "react";
+import { API_URL } from "../../services/api";
 
 const AddTransaction = () => {
   const navigate = useNavigate();
@@ -24,7 +25,7 @@ const AddTransaction = () => {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("http://localhost:8000/transactions", {
+      const response = await fetch(`${API_URL}/transactions`, {
         method: "POST",
         credentials: "include",
         headers: {

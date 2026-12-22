@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { API_URL } from "../../services/api";
 
 const transactionStyles = {
   income: {
@@ -82,7 +83,7 @@ const AllTransactions = ({ onTransactionChange }) => {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/transactions/${encodeURIComponent(transactionId)}`,
+        `${API_URL}/transactions/${encodeURIComponent(transactionId)}`,
         {
           method: "DELETE",
           credentials: "include",
@@ -128,7 +129,7 @@ const AllTransactions = ({ onTransactionChange }) => {
 
     const loadTransactions = async () => {
       try {
-        const response = await fetch("http://localhost:8000/transactions/", {
+        const response = await fetch(`${API_URL}/transactions/`, {
           credentials: "include",
         });
 

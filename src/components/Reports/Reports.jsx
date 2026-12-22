@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import LeftSideBar from "../LeftSideBar/LeftSideBar";
 import Navbar from "../Navbar/Navbar";
+import { API_URL } from "../../services/api";
 
 const formatCurrency = (value) =>
   `৳${new Intl.NumberFormat("en-BD", {
@@ -38,7 +39,7 @@ const Reports = () => {
 
     const loadTransactions = async () => {
       try {
-        const response = await fetch("http://localhost:8000/transactions/", {
+        const response = await fetch(`${API_URL}/transactions/`, {
           credentials: "include",
         });
 

@@ -10,6 +10,7 @@ import { FiPlus } from "react-icons/fi";
 import { useAuth } from "../../useAuth";
 import { useEffect, useState } from "react";
 import AllTransactions from "../AllTransactions/AllTransactions";
+import { API_URL } from "../../services/api";
 
 const Home = () => {
   const { user } = useAuth();
@@ -18,34 +19,34 @@ const Home = () => {
   const [summaryError, setSummaryError] = useState("");
 
   const loadSummary = async () => {
-  try {
-    setSummaryLoading(true);
+    try {
+      setSummaryLoading(true);
 
-    const response = await fetch(
-      "http://localhost:8000/transactions/summary",
-      {
-        credentials: "include",
-      },
-    );
+      const response = await fetch(
+        `${API_URL}/transactions/summary`,
+        {
+          credentials: "include",
+        },
+      );
 
-    if (!response.ok) {
-      throw new Error("Unable to load transaction summary.");
+      if (!response.ok) {
+        throw new Error("Unable to load transaction summary.");
+      }
+
+      const data = await response.json();
+      setSummary(data);
+      setSummaryError("");
+    } catch (error) {
+      console.error("Failed to load transaction summary:", error);
+      setSummaryError(error.message || "Unable to load transaction summary.");
+    } finally {
+      setSummaryLoading(false);
     }
+  };
 
-    const data = await response.json();
-    setSummary(data);
-    setSummaryError("");
-  } catch (error) {
-    console.error("Failed to load transaction summary:", error);
-    setSummaryError(error.message || "Unable to load transaction summary.");
-  } finally {
-    setSummaryLoading(false);
-  }
-};
-
-useEffect(() => {
-  loadSummary();
-}, []);
+  useEffect(() => {
+    loadSummary();
+  }, []);
 
   return (
     <div className="flex h-screen w-full items-start">
@@ -106,7 +107,6 @@ useEffect(() => {
           )}
         </div>
 
-        
         <div className="w-full px-6 pt-2">
           <p className="text-lg font-semibold py-1">All Transactions</p>
           <AllTransactions onTransactionChange={loadSummary} />
