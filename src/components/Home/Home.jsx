@@ -7,13 +7,11 @@ import TotalLending from "../Cards/TotalLending";
 import LeftSideBar from "../LeftSideBar/LeftSideBar";
 import Navbar from "../Navbar/Navbar";
 import { FiPlus } from "react-icons/fi";
-import { useAuth } from "../../useAuth";
 import { useEffect, useState } from "react";
 import AllTransactions from "../AllTransactions/AllTransactions";
-import { API_URL } from "../../services/api";
+import API_URL from "../../services/api";
 
 const Home = () => {
-  const { user } = useAuth();
   const [summary, setSummary] = useState(null);
   const [summaryLoading, setSummaryLoading] = useState(true);
   const [summaryError, setSummaryError] = useState("");
@@ -22,12 +20,9 @@ const Home = () => {
     try {
       setSummaryLoading(true);
 
-      const response = await fetch(
-        `${API_URL}/transactions/summary`,
-        {
-          credentials: "include",
-        },
-      );
+      const response = await fetch(`${API_URL}/transactions/summary`, {
+        credentials: "include",
+      });
 
       if (!response.ok) {
         throw new Error("Unable to load transaction summary.");
@@ -49,36 +44,14 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="flex h-screen w-full items-start">
+    <div className="flex h-screen min-h-0 w-full overflow-hidden bg-slate-50 text-slate-900">
       <LeftSideBar />
 
-      <div className="flex flex-1 flex-col min-w-0 self-start">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <Navbar />
 
-        <div className="flex items-center justify-between px-6 pt-2">
-          <div>
-            <p className="text-xl font-semibold">
-              Welcome back,{" "}
-              {user ? user.name || user.username || user.email : "Guest"}!
-            </p>
-            <p className="text-gray-600 text-xs">
-              Here's your financial overview for the current month.
-            </p>
-          </div>
-          <div>
-            <Link
-              to={"/addTransaction"}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-            >
-              <FiPlus />
-              <p>Add Transaction</p>
-            </Link>
-          </div>
-        </div>
-
-        {/* card section */}
-        <div className="w-full">
-          <div className="w-full flex gap-4 px-6 pt-2">
+        <div className="shrink-0 border-b border-slate-200/80 bg-white/70">
+          <div className="grid grid-cols-2 gap-3 px-5 py-2 sm:px-7 lg:grid-cols-3 xl:grid-cols-5">
             <CurrentBalanceCard
               amount={summary?.current_balance}
               loading={summaryLoading}
@@ -101,16 +74,31 @@ const Home = () => {
             />
           </div>
           {summaryError && (
-            <p className="px-6 pt-2 text-sm text-red-700" role="alert">
+            <p className="px-5 pb-3 text-sm text-red-700 sm:px-7" role="alert">
               {summaryError}
             </p>
           )}
         </div>
 
-        <div className="w-full px-6 pt-2">
-          <p className="text-lg font-semibold py-1">All Transactions</p>
-          <AllTransactions onTransactionChange={loadSummary} />
-        </div>
+        <section className="mx-5 mt-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:mx-7 sm:mb-2">
+          <div className="flex shrink-0 border-b border-slate-100 px-5 py-2">
+            <div className="flex w-full min-w-0 items-center justify-between gap-4">
+              <h2 className="whitespace-nowrap text-base font-semibold tracking-tight">
+                All transactions
+              </h2>
+              <Link
+                to={"/addTransaction"}
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#287446] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20643b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4a9a64]"
+              >
+                <FiPlus aria-hidden="true" />
+                <span>Add Transaction</span>
+              </Link>
+            </div>
+          </div>
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <AllTransactions onTransactionChange={loadSummary} />
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import { API_URL } from "../../services/api";
+import API_URL from "../../services/api";
 
 const transactionStyles = {
   income: {
@@ -166,110 +166,117 @@ const AllTransactions = ({ onTransactionChange }) => {
 
   if (loading) {
     return (
-      <p className="p-6 text-sm text-slate-500">Loading transactions...</p>
+      <div className="flex h-full items-center px-5 py-6 text-sm text-slate-500">
+        Loading transactions...
+      </div>
     );
   }
 
   if (error) {
     return (
-      <p className="p-6 text-sm text-red-700" role="alert">
+      <div
+        className="flex h-full items-center px-5 py-6 text-sm text-red-700"
+        role="alert"
+      >
         {error}
-      </p>
+      </div>
     );
   }
 
   if (transactions.length === 0) {
-    return <p className="p-6 text-sm text-slate-500">No transactions yet.</p>;
+    return (
+      <div className="flex h-full items-center px-5 py-6 text-sm text-slate-500">
+        No transactions yet.
+      </div>
+    );
   }
 
   return (
-    <>
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full min-w-[760px] table-auto text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-medium text-slate-600">
-            <tr>
-              <th className="px-4 py-3 font-medium">Title</th>
-              <th className="px-4 py-3 font-medium">Category</th>
-              <th className="px-4 py-3 font-medium">Date</th>
-              <th className="px-4 py-3 font-medium">Type</th>
-              <th className="px-4 py-3 text-right font-medium">Amount</th>
-              <th className="px-4 py-3 text-center font-medium">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {transactions.map((transaction, index) => {
-              const type = getTransactionType(transaction);
-              const style = getTransactionStyle(type);
-              const transactionId =
-                transaction.id ?? transaction.transaction_id;
-              // const amount = Number(transaction.amount);
+    <div className="h-full overflow-auto">
+      <table className="w-full min-w-[760px] table-auto text-left text-sm">
+        <thead className="sticky top-0 z-10 bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">
+          <tr>
+            <th className="px-5 py-2 font-medium">Title</th>
+            <th className="px-5 py-2 font-medium">Category</th>
+            <th className="px-5 py-2 font-medium">Date</th>
+            <th className="px-5 py-2 font-medium">Type</th>
+            <th className="px-5 py-2 text-right font-medium">Amount</th>
+            <th className="px-5 py-2 text-center font-medium">Actions</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100">
+          {transactions.map((transaction, index) => {
+            const type = getTransactionType(transaction);
+            const style = getTransactionStyle(type);
+            const transactionId =
+              transaction.id ?? transaction.transaction_id;
+            // const amount = Number(transaction.amount);
 
-              return (
-                <tr
-                  className="transition-colors hover:bg-slate-50"
-                  key={transactionId ?? `${transaction.date}-${index}`}
-                >
-                  <td className="max-w-xs px-4 py-4 font-medium text-slate-800">
-                    <span className="block truncate">
-                      {transaction.transaction_title || "Untitled transaction"}
-                    </span>
-                    <span className="mt-1 block truncate text-xs font-normal text-slate-500">
-                      {transaction.description || "No description"}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4">
-                    <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
-                      {transaction.category || "—"}
-                    </span>
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-4 text-slate-600">
-                    {formatDate(transaction.date)}
-                  </td>
-                  <td className="px-4 py-4">
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${style.badge}`}
-                    >
-                      {type}
-                    </span>
-                  </td>
-                  <td
-                    className={`whitespace-nowrap px-4 py-4 text-right font-medium ${style.amount}`}
+            return (
+              <tr
+                className="transition-colors hover:bg-slate-50/80"
+                key={transactionId ?? `${transaction.date}-${index}`}
+              >
+                <td className="max-w-xs px-5 py-2 font-medium text-slate-800">
+                  <span className="block truncate">
+                    {transaction.transaction_title || "Untitled transaction"}
+                  </span>
+                  <span className="mt-1 block truncate text-xs font-normal text-slate-500">
+                    {transaction.description || "No description"}
+                  </span>
+                </td>
+                <td className="px-5 py-2">
+                  <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
+                    {transaction.category || "—"}
+                  </span>
+                </td>
+                <td className="whitespace-nowrap px-5 py-4 text-slate-600">
+                  {formatDate(transaction.date)}
+                </td>
+                <td className="px-5 py-2">
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${style.badge}`}
                   >
-                    {formatAmount(transaction.amount)}
-                  </td>
-                  <td className="px-4 py-4">
-                    <div className="flex items-center justify-center gap-2 text-slate-500">
-                      <button
-                        aria-label={`Edit ${transaction.transaction_title || "transaction"}`}
-                        className="rounded-md p-2 transition hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-                        disabled={!transactionId}
-                        onClick={() =>
-                          navigate(
-                            `/transactions/${encodeURIComponent(transactionId)}/edit`,
-                          )
-                        }
-                        type="button"
-                      >
-                        <FiEdit2 aria-hidden="true" />
-                      </button>
-                      <button
-                        aria-label={`Delete ${transaction.transaction_title || "transaction"}`}
-                        className="rounded-md p-2 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-                        disabled={!transactionId}
-                        onClick={() => handleDelete(transactionId)}
-                        type="button"
-                      >
-                        <FiTrash2 aria-hidden="true" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </>
+                    {type}
+                  </span>
+                </td>
+                <td
+                  className={`whitespace-nowrap px-5 py-4 text-right font-medium ${style.amount}`}
+                >
+                  {formatAmount(transaction.amount)}
+                </td>
+                <td className="px-5 py-2">
+                  <div className="flex items-center justify-center gap-2 text-slate-500">
+                    <button
+                      aria-label={`Edit ${transaction.transaction_title || "transaction"}`}
+                      className="rounded-md p-2 transition hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                      disabled={!transactionId}
+                      onClick={() =>
+                        navigate(
+                          `/transactions/${encodeURIComponent(transactionId)}/edit`,
+                        )
+                      }
+                      type="button"
+                    >
+                      <FiEdit2 aria-hidden="true" />
+                    </button>
+                    <button
+                      aria-label={`Delete ${transaction.transaction_title || "transaction"}`}
+                      className="rounded-md p-2 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                      disabled={!transactionId}
+                      onClick={() => handleDelete(transactionId)}
+                      type="button"
+                    >
+                      <FiTrash2 aria-hidden="true" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 };
 

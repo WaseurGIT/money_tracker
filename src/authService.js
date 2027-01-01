@@ -1,4 +1,5 @@
-import { API_URL } from "./services/api";
+import API_URL from "./services/api";
+
 
 export const getCurrentUser = async () => {
   const response = await fetch(`${API_URL}/auth/me`, {

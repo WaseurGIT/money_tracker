@@ -4,15 +4,27 @@ import formatCurrency from "./formatCurrency";
 
 const TotalBorrow = ({ amount, loading }) => {
   return (
-    <div className="flex-1 min-w-0">
-      <div className=" bg-white p-4 rounded-lg shadow-md">
-        <div className="flex justify-between items-center text-sm gap-2">
-          <p>Total Borrow</p>
-          <TbMoneybagPlus className="bg-yellow-200 text-yellow-800 p-2 rounded-full text-3xl" />
+    <div className="min-w-0">
+      <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="min-w-0 truncate text-xs font-medium text-slate-500 sm:text-sm">
+            Total Borrow
+          </p>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-700">
+            <TbMoneybagPlus aria-hidden="true" className="h-4 w-4" />
+          </span>
         </div>
-        <div className="flex items-center gap-2 text-2xl mt-4">
-          <TbCurrencyTaka />
-          <p className=" font-bold">{loading ? "..." : formatCurrency(amount)}</p>
+        <div className="flex min-w-0 items-center gap-1.5 text-slate-900">
+          <TbCurrencyTaka
+            aria-hidden="true"
+            className="h-5 w-5 shrink-0 text-amber-700"
+          />
+          <p
+            className="min-w-0 truncate text-base font-bold leading-tight tracking-tight tabular-nums sm:text-lg"
+            title={loading ? "Loading" : formatCurrency(amount)}
+          >
+            {loading ? "..." : formatCurrency(amount)}
+          </p>
         </div>
       </div>
     </div>

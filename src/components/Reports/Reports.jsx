@@ -11,7 +11,7 @@ import {
 } from "recharts";
 import LeftSideBar from "../LeftSideBar/LeftSideBar";
 import Navbar from "../Navbar/Navbar";
-import { API_URL } from "../../services/api";
+import API_URL from "../../services/api";
 
 const formatCurrency = (value) =>
   `৳${new Intl.NumberFormat("en-BD", {
@@ -83,9 +83,14 @@ const Reports = () => {
 
     return {
       key: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`,
-      month: new Intl.DateTimeFormat("en-US", { month: "short" }).format(date),
+      month: new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        year: "2-digit",
+      }).format(date),
       income: 0,
       expense: 0,
+      lending: 0,
+      borrow: 0,
     };
   });
   const monthlyDataByKey = new Map(
@@ -105,6 +110,8 @@ const Reports = () => {
     if (!month || !Number.isFinite(amount)) return;
     if (type === "income") month.income += amount;
     if (type === "expense") month.expense += amount;
+    if (type === "lending" || type === "lend") month.lending += amount;
+    if (type === "borrow") month.borrow += amount;
   });
 
   return (
@@ -115,25 +122,25 @@ const Reports = () => {
         <main className="w-full flex-1 px-5 py-7 sm:px-8 sm:py-9">
           <div className="mx-auto w-full max-w-7xl">
             <header className="mb-6">
-              <p className="text-sm font-medium text-indigo-600">Analytics</p>
+              <p className="text-sm font-medium text-emerald-700">Analytics</p>
               <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
                 Reports
               </h1>
               <p className="mt-1 text-sm text-slate-500">
-                Compare your income and expenses month by month.
+                Review your income, expenses, lending, and borrowing over time.
               </p>
             </header>
 
             <section
-              aria-label="Monthly income and expense chart"
+              aria-label="Monthly income, expense, lending, and borrowing chart"
               className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
             >
               <div className="mb-3">
                 <h2 className="text-lg font-semibold text-slate-900">
-                  Monthly Income vs Expense
+                  12-month transaction overview
                 </h2>
                 <p className="text-sm text-slate-500">
-                  Last 12 months comparison (BDT)
+                  Monthly totals for the last 12 months (BDT)
                 </p>
               </div>
 
@@ -142,65 +149,86 @@ const Reports = () => {
                   Loading report data...
                 </p>
               ) : error ? (
-                <p className="py-16 text-center text-sm text-red-700" role="alert">
+                <p
+                  className="py-16 text-center text-sm text-red-700"
+                  role="alert"
+                >
                   {error}
                 </p>
               ) : (
-                <div className="h-[320px] w-full" role="img">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      accessibilityLayer
-                      data={monthlyData}
-                      margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
-                      barGap={5}
-                    >
-                      <CartesianGrid
-                        stroke="#e2e8f0"
-                        strokeDasharray="3 3"
-                        vertical={false}
-                      />
-                      <XAxis
-                        axisLine={{ stroke: "#cbd5e1" }}
-                        dataKey="month"
-                        tick={{ fill: "#64748b", fontSize: 12 }}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        axisLine={false}
-                        tick={{ fill: "#64748b", fontSize: 12 }}
-                        tickFormatter={formatAxisTick}
-                        tickLine={false}
-                        width={52}
-                      />
-                      <Tooltip
-                        formatter={(value, name) => [
-                          formatCurrency(Number(value)),
-                          name,
-                        ]}
-                        contentStyle={{
-                          borderRadius: "0.75rem",
-                          borderColor: "#e2e8f0",
-                        }}
-                      />
-                      <Legend
-                        align="right"
-                        iconType="circle"
-                        wrapperStyle={{ fontSize: "12px", paddingBottom: "8px" }}
-                      />
-                      <Bar
-                        dataKey="income"
-                        name="Income"
-                        fill="#15803d"
-                        radius={[4, 4, 0, 0]}
-                      />
-                      <Bar
-                        dataKey="expense"
-                        name="Expense"
-                        fill="#b91c1c"
-                        radius={[4, 4, 0, 0]}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
+                <div className="overflow-x-auto">
+                  <div className="h-[360px] min-w-[820px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        accessibilityLayer
+                        data={monthlyData}
+                        margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
+                        barGap={3}
+                        barCategoryGap={16}
+                      >
+                        <CartesianGrid
+                          stroke="#e2e8f0"
+                          strokeDasharray="3 3"
+                          vertical={false}
+                        />
+                        <XAxis
+                          axisLine={{ stroke: "#cbd5e1" }}
+                          dataKey="month"
+                          tick={{ fill: "#64748b", fontSize: 12 }}
+                          tickLine={false}
+                        />
+                        <YAxis
+                          axisLine={false}
+                          tick={{ fill: "#64748b", fontSize: 12 }}
+                          tickFormatter={formatAxisTick}
+                          tickLine={false}
+                          width={52}
+                        />
+                        <Tooltip
+                          formatter={(value, name) => [
+                            formatCurrency(Number(value)),
+                            name,
+                          ]}
+                          contentStyle={{
+                            borderRadius: "0.75rem",
+                            borderColor: "#e2e8f0",
+                          }}
+                        />
+                        <Legend
+                          align="right"
+                          iconType="circle"
+                          wrapperStyle={{
+                            fontSize: "12px",
+                            paddingBottom: "8px",
+                          }}
+                        />
+                        <Bar
+                          dataKey="income"
+                          name="Income"
+                          fill="#15803d"
+                          radius={[4, 4, 0, 0]}
+                        />
+                        <Bar
+                          dataKey="expense"
+                          name="Expense"
+                          fill="#be123c"
+                          radius={[4, 4, 0, 0]}
+                        />
+                        <Bar
+                          dataKey="lending"
+                          name="Lend"
+                          fill="#7c3aed"
+                          radius={[4, 4, 0, 0]}
+                        />
+                        <Bar
+                          dataKey="borrow"
+                          name="Borrow"
+                          fill="#d97706"
+                          radius={[4, 4, 0, 0]}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
                 </div>
               )}
             </section>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Swal from "sweetalert2";
-import { API_URL } from "../../services/api";
+import API_URL from "../../services/api";
 
 const categories = [
   "Food",
