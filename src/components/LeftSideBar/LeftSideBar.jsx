@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { MdOutlineDashboard } from "react-icons/md";
-import { FaExchangeAlt, FaUserCircle } from "react-icons/fa";
+// import { FaExchangeAlt, FaUserCircle } from "react-icons/fa";
 import { IoStatsChartSharp } from "react-icons/io5";
 import { IoWallet } from "react-icons/io5";
 
@@ -24,12 +24,12 @@ const LeftSideBar = () => {
       path: "/reports",
       icons: <IoStatsChartSharp />,
     },
-    {
-      id: 3,
-      name: "Profile",
-      path: "/profile",
-      icons: <FaUserCircle />,
-    },
+    // {
+    //   id: 3,
+    //   name: "Profile",
+    //   path: "/profile",
+    //   icons: <FaUserCircle />,
+    // },
   ];
 
   return (
